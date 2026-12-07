@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fbf6ec">
+<title>Simply Scrumptious By SS</title>
+
+<style>
+:root {
+--cream:#fbf6ec;
+--paper:#fffdf8;
+--ink:#33271f;
+--muted:#827568;
+--olive:#68734c;
+--gold:#c69a52;
+--line:#e9dfcf;
+}
+
+* {
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+background:var(--cream);
+color:var(--ink);
+font-family:Georgia,'Times New Roman',serif;
+}
+
+a {
+color:inherit;
+text-decoration:none;
+}
+
+.wrap {
+width:min(1100px,92%);
+margin:auto;
+}
+
+/* HEADER */
+
+header {
+position:sticky;
+top:0;
+z-index:9;
+background:#fbf6ecef;
+backdrop-filter:blur(12px);
+border-bottom:1px solid var(--line);
+}
+
+.nav {
+height:74px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.brand {
+display:flex;
+align-items:center;
+gap:11px;
+font-weight:bold;
+font-size:17px;
+}
+
+.brand img {
+width:48px;
+height:48px;
+border-radius:50%;
+border:2px solid #d9bd87;
+object-fit:cover;
+}
+
+nav {
+display:flex;
+gap:26px;
+font:13px Arial;
+color:#65584b;
+}
+
+nav a:hover {
+color:var(--olive);
+}
+
+.menu {
+display:none;
+background:none;
+border:0;
+font-size:27px;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+padding:70px 0 60px;
+overflow:hidden;
+position:relative;
+}
+
+.hero:before {
+content:"";
+position:absolute;
+width:380px;
+height:380px;
+border-radius:50%;
+background:#efe2c9;
+right:-150px;
+top:-190px;
+}
+
+.hero-grid {
+display:grid;
+grid-template-columns:1.1fr .9fr;
+align-items:center;
+gap:35px;
+position:relative;
+}
+
+.eyebrow,.kicker {
+font:11px Arial;
+letter-spacing:3px;
+text-transform:uppercase;
+color:var(--olive);
+font-weight:bold;
+}
+
+h1 {
+font-size:clamp(43px,6vw,76px);
+line-height:1.02;
+font-weight:normal;
+letter-spacing:-2px;
+margin:18px 0;
+}
+
+h1 em { color:var(--olive); }
+
+.hero p,.copy p,.section-head p {
+font:15px/1.85 Arial;
+color:var(--muted);
+}
+
+.actions {
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-top:26px;
+}
+
+.btn {
+display:inline-block;
+padding:14px 21px;
+background:var(--olive);
+color:white;
+font:11px Arial;
+letter-spacing:1px;
+text-transform:uppercase;
+border:1px solid var(--olive);
+transition:.2s;
+}
+
+.btn:hover {
+transform:translateY(-2px);
+background:#4e5b39;
+}
+
+.btn.alt {
+background:transparent;
+color:var(--olive);
+}
+
+.logo-stage {
+min-height:360px;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+.halo {
+position:absolute;
+width:330px;
+aspect-ratio:1;
+border-radius:50%;
+background:#efe5d1;
+box-shadow:0 20px 55px #7e65401c;
+}
+
+.hero-logo {
+width:min(300px,72vw);
+position:relative;
+border-radius:50%;
+box-shadow:0 14px 35px #4b39231f;
+}
+
+.note {
+position:absolute;
+right:2%;
+bottom:8px;
+background:white;
+padding:13px 17px;
+color:var(--olive);
+font-style:italic;
+transform:rotate(-4deg);
+box-shadow:0 8px 25px #47351d12;
+}
+
+/* STRIP */
+
+.strip {
+text-align:center;
+background:#6b754f;
+color:#fffaf0;
+padding:17px;
+letter-spacing:2px;
+font-size:12px;
+}
+
+/* COMMON SECTIONS */
+
+section { padding:75px 0; }
+
+.section-head {
+text-align:center;
+max-width:620px;
+margin:0 auto 35px;
+}
+
+.kicker { color:var(--gold); }
+
+h2 {
+font-size:clamp(31px,4vw,45px);
+font-weight:normal;
+margin:12px 0;
+}
+
+/* FOOD IDEAS */
+
+.cards,.recipe-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px;
+}
+
+.card,.recipe {
+background:var(--paper);
+border:1px solid var(--line);
+padding:26px;
+position:relative;
+transition:.2s;
+}
+
+.card:hover,.recipe:hover {
+transform:translateY(-4px);
+box-shadow:0 14px 30px #59432112;
+}
+
+.num,.tag {
+font:10px Arial;
+letter-spacing:2px;
+color:var(--olive);
+}
+
+h3 {
+font-size:23px;
+font-weight:normal;
+margin:20px 0 10px;
+}
+
+.card p,.recipe p {
+font:13px/1.75 Arial;
+color:var(--muted);
+}
+
+.arrow {
+position:absolute;
+right:23px;
+bottom:18px;
+color:var(--olive);
+font-size:22px;
+}
+
+/* ABOUT */
+
+.about { background:#f1e8d8; }
+
+.about-grid {
+display:grid;
+grid-template-columns:.8fr 1.2fr;
+gap:50px;
+align-items:center;
+}
+
+.seal {
+max-width:310px;
+margin:auto;
+padding:16px;
+border:1px solid #d9c7a5;
+position:relative;
+}
+
+.seal:before {
+content:"";
+position:absolute;
+inset:7px;
+border:1px solid #e1d1b3;
+}
+
+.seal img {
+width:100%;
+display:block;
+border-radius:50%;
+}
+
+.copy p { color:#76695b; }
+
+.values {
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-top:24px;
+}
+
+.values span {
+font:10px Arial;
+letter-spacing:1px;
+color:var(--olive);
+text-transform:uppercase;
+border-bottom:1px solid #c9b995;
+padding-bottom:7px;
+}
+
+/* RECIPES */
+
+.recipes { background:var(--paper); }
+
+.recipe a {
+display:inline-block;
+margin-top:8px;
+color:var(--olive);
+font:12px Arial;
+border-bottom:1px solid #a9ad8e;
+padding-bottom:4px;
+}
+
+/* YOUTUBE */
+
+.youtube {
+text-align:center;
+background:#6b754f;
+color:#fffaf0;
+padding:68px 20px;
+}
+
+.youtube h2 { color:#fffaf0; }
+
+.youtube p {
+font:14px/1.8 Arial;
+color:#eee9db;
+}
+
+.youtube .btn {
+background:#fffaf0;
+color:#56603e;
+border-color:#fffaf0;
+margin-top:12px;
+}
+
+/* FOOTER */
+
+footer {
+background:#302c23;
+color:#eee4d1;
+padding:28px 0;
+}
+
+.foot {
+display:flex;
+justify-content:space-between;
+gap:15px;
+align-items:center;
+font:11px Arial;
+}
+
+.foot strong {
+font:17px Georgia;
+}
+
+/* MOBILE */
+
+@media(max-width:740px) {
+
+.nav { height:68px; }
+
+nav {
+display:none;
+position:absolute;
+top:68px;
+left:0;
+right:0;
+padding:20px 5%;
+background:var(--cream);
+flex-direction:column;
+border-bottom:1px solid var(--line);
+}
+
+.nav.open nav { display:flex; }
+
+.menu { display:block; }
+
+.hero { padding:45px 0; }
+
+.hero-grid {
+grid-template-columns:1fr;
+gap:8px;
+}
+
+.hero-copy { text-align:center; }
+
+.hero p {
+max-width:520px;
+margin:auto;
+}
+
+.actions { justify-content:center; }
+
+.logo-stage { min-height:290px; }
+
+.halo { width:260px; }
+
+.hero-logo { width:235px; }
+
+.note {
+right:5%;
+bottom:0;
+}
+
+.cards,.recipe-grid {
+grid-template-columns:1fr;
+}
+
+.card { min-height:170px; }
+
+.about-grid {
+grid-template-columns:1fr;
+gap:30px;
+}
+
+.seal { max-width:230px; }
+
+section { padding:55px 0; }
+
+.foot {
+flex-direction:column;
+text-align:center;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap nav" id="nav">
+
+<a class="brand" href="#home">
+<img src="logo.webp" alt="Simply Scrumptious logo">
+<span>
+Simply Scrumptious
+<small style="display:block;font:9px Arial;letter-spacing:2px;color:#8a7a65;margin-top:3px">
+BY SS
+</small>
+</span>
+</a>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">Our Story</a>
+<a href="#ideas">Food & Ideas</a>
+<a href="#recipes">Recipes</a>
+<a href="#connect">Connect</a>
+</nav>
+
+<button class="menu" aria-label="Menu"
+onclick="document.getElementById('nav').classList.toggle('open')">
+☰
+</button>
+
+</div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="wrap hero-grid">
+
+<div class="hero-copy">
+
+<div class="eyebrow">
+A little love in every recipe
+</div>
+
+<h1>
+Good food.<br>
+<em>Beautifully</em> simple.
+</h1>
+
+<p>
+Welcome to Simply Scrumptious By SS — your cosy corner
+for healthy homemade recipes, easy cooking ideas and
+delicious inspiration. Come bake, cook, create and enjoy
+with us.
+</p>
+
+<div class="actions">
+
+<a class="btn"
+href="https://www.youtube.com/@simplyscrumptiousbyss"
+target="_blank">
+Explore on YouTube ↗
+</a>
+
+<a class="btn alt" href="#recipes">
+Discover recipes
+</a>
+
+</div>
+</div>
+
+<div class="logo-stage">
+<div class="halo"></div>
+
+<img class="hero-logo"
+src="logo.webp"
+alt="Simply Scrumptious By SS logo">
+
+<div class="note">
+made with a little extra love ♡
+</div>
+
+</div>
+</div>
+</section>
+
+<div class="strip">
+BAKE &nbsp; • &nbsp; COOK &nbsp; • &nbsp; CREATE &nbsp; • &nbsp; ENJOY
+</div>
+
+<!-- FOOD IDEAS -->
+
+<section id="ideas">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">From our kitchen</div>
+
+<h2>Something scrumptious for every day</h2>
+
+<p>
+Simple inspiration to make everyday cooking feel
+a little more special.
+</p>
+</div>
+
+<div class="cards">
+
+<article class="card">
+<div class="num">01 / FRESH & FEEL-GOOD</div>
+<h3>Healthy homemade</h3>
+<p>
+Colourful, wholesome ideas made for real kitchens
+and everyday routines.
+</p>
+<span class="arrow">↗</span>
+</article>
+
+<article class="card">
+<div class="num">02 / EASY DOES IT</div>
+<h3>Easy cooking ideas</h3>
+<p>
+Approachable recipes and little kitchen tips
+that make cooking less complicated.
+</p>
+<span class="arrow">↗</span>
+</article>
+
+<article class="card">
+<div class="num">03 / A SWEET MOMENT</div>
+<h3>Bakes & treats</h3>
+<p>
+Cosy bakes, lovely desserts and delicious reasons
+to gather around the table.
+</p>
+<span class="arrow">↗</span>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+<div class="wrap about-grid">
+
+<div class="seal">
+<img src="logo.webp" alt="Simply Scrumptious logo">
+</div>
+
+<div class="copy">
+
+<div class="kicker">A warm welcome</div>
+
+<h2>Made for the love of good food.</h2>
+
+<p>
+Simply Scrumptious By SS is all about bringing joy
+to the everyday kitchen. From healthy homemade recipes
+to easy cooking inspiration and sweet little bakes,
+there's always something new to try.
+</p>
+
+<p>
+Whether you're here for a quick meal idea or a little
+baking inspiration, make yourself at home.
+</p>
+
+<div class="values">
+<span>Homemade goodness</span>
+<span>Simple ideas</span>
+<span>Made with love</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- RECIPES -->
+
+<section class="recipes" id="recipes">
+<div class="wrap">
+
+<div class="section-head">
+<div class="kicker">A taste of inspiration</div>
+
+<h2>What are you craving today?</h2>
+
+<p>
+Find your next kitchen idea and watch the full
+recipe videos on our YouTube channel.
+</p>
+</div>
+
+<div class="recipe-grid">
+
+<article class="recipe">
+<div class="tag">Fresh & wholesome</div>
+<h3>Bright, feel-good salads</h3>
+<p>
+Fresh ingredients, lovely colours and easy
+combinations for a lighter bite.
+</p>
+<a href="https://www.youtube.com/@simplyscrumptiousbyss"
+target="_blank">
+Watch recipe videos ↗
+</a>
+</article>
+
+<article class="recipe">
+<div class="tag">Savoury favourites</div>
+<h3>Everyday meal ideas</h3>
+<p>
+Comforting homemade dishes and simple inspiration
+for your daily menu.
+</p>
+<a href="https://www.youtube.com/@simplyscrumptiousbyss"
+target="_blank">
+Watch recipe videos ↗
+</a>
+</article>
+
+<article class="recipe">
+<div class="tag">Something sweet</div>
+<h3>Bakes & desserts</h3>
+<p>
+Sweet treats and cosy baking moments to share
+with the people you love.
+</p>
+<a href="https://www.youtube.com/@simplyscrumptiousbyss"
+target="_blank">
+Watch recipe videos ↗
+</a>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- YOUTUBE -->
+
+<section class="youtube" id="connect">
+
+<div class="kicker" style="color:#e8d5a9">
+Come cook with us
+</div>
+
+<h2>Let's make something delicious.</h2>
+
+<p>
+For more homemade recipes, easy cooking ideas
+and food inspiration,<br>
+join Simply Scrumptious By SS on YouTube.
+</p>
+
+<a class="btn"
+href="https://www.youtube.com/@simplyscrumptiousbyss"
+target="_blank">
+Visit our YouTube channel ↗
+</a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="wrap foot">
+
+<strong>
+Simply Scrumptious
+<span style="color:#d4b474">by SS</span>
+</strong>
+
+<span>BAKE • COOK • CREATE • ENJOY</span>
+
+<span>Made with ♡</span>
+
+</div>
+</footer>
+
+</body>
+</html>
